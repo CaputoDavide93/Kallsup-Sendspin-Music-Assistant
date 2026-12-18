@@ -20,7 +20,7 @@ cd Kallsup-Sendspin-Music-Assistant
 cp firmware/secrets.yaml.example firmware/secrets.yaml
 ```
 
-Open `firmware/secrets.yaml` and set `wifi_ssid`, `wifi_password`, `fallback_password` and `api_encryption_key`. Make the key with `openssl rand -base64 32`. The file is gitignored.
+Open `firmware/secrets.yaml` and replace every `CHANGE_ME` by setting `wifi_ssid`, `wifi_password`, `fallback_password` and `api_encryption_key`. Make the key with `openssl rand -base64 32`. The file is gitignored.
 
 ## 2. Bench test on the desk
 
@@ -32,8 +32,10 @@ Wire the ESP32 to the MAX98357A with jumper wires and connect any small 4 to 8 Î
 
 ```bash
 pip install esphome
-esphome run firmware/kallsup-sendspin.yaml
+make flash
 ```
+
+`make flash` first runs `tools/check-secrets.sh`, which refuses while any of the four secrets is missing or still the example value (`CHANGE_ME`), then runs `esphome run firmware/kallsup-sendspin.yaml`. A speaker flashed with the example `fallback_password` would accept a firmware upload from anyone in range while its hotspot is up.
 
 For the first flash, hold **BOOT** on the ESP32 while you plug in the USB-C cable. Later flashes go over the air. More: [Firmware](firmware.md).
 
