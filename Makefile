@@ -3,10 +3,11 @@
 
 check: firmware diagrams ## Everything CI checks
 
-firmware: ## Validate the ESPHome config with a throwaway secrets file (needs esphome)
-	cp firmware/secrets.yaml.example firmware/secrets.yaml
-	sed -i.bak "s|CHANGE_ME_KEY|$$(openssl rand -base64 32)|" firmware/secrets.yaml && rm firmware/secrets.yaml.bak
-	esphome config firmware/kallsup-sendspin.yaml > /dev/null
+firmware: ## Validate the ESPHome config in a temporary copy; never touches firmware/secrets.yaml (needs esphome)
+	@tmp=$$(mktemp -d) && trap 'rm -r "$$tmp"' EXIT && \
+	cp firmware/kallsup-sendspin.yaml "$$tmp/" && \
+	sed "s|CHANGE_ME_KEY|$$(openssl rand -base64 32)|" firmware/secrets.yaml.example > "$$tmp/secrets.yaml" && \
+	esphome config "$$tmp/kallsup-sendspin.yaml" > /dev/null
 
 diagrams: ## The generated pictures match their generators
 	python3 tools/gen_diagram.py --check
