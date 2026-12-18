@@ -14,12 +14,14 @@ cp firmware/secrets.yaml.example firmware/secrets.yaml
 # fill in wifi_ssid, wifi_password, fallback_password and
 # api_encryption_key (openssl rand -base64 32)
 pip install esphome
-esphome run firmware/kallsup-sendspin.yaml
+make flash   # checks the secrets, then runs: esphome run firmware/kallsup-sendspin.yaml
 ```
+
+`make flash` refuses while `firmware/secrets.yaml` is missing or any of the four secrets is empty or still the example value (`CHANGE_ME`, `CHANGE_ME_KEY`), and prints which key, never its value. `make flash DEVICE=<port or host>` picks the target. If you run `esphome run` yourself, the check does not run: `make secrets` does it on its own.
 
 For the first flash, hold **BOOT** on the ESP32-S3-Zero while plugging in the USB-C cable; the board has no USB-to-UART chip, and BOOT forces it into download mode if it does not enter it on its own. Later flashes go over the air, authenticated by the API key.
 
-The ESPHome Device Builder add-on in Home Assistant works too: paste the YAML into a new device and put the four secrets in its secrets editor.
+The ESPHome Device Builder add-on in Home Assistant works too: paste the YAML into a new device and put the four secrets in its secrets editor, none of them left as the example value.
 
 If Wi-Fi is unreachable at boot, the speaker opens its own access point, protected by `fallback_password`, with a captive portal after about 90 seconds, so it can still be put on a network. The captive portal also takes a firmware upload without the API key, so while the hotspot is up, `fallback_password` is what stops anyone else reflashing it.
 

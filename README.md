@@ -105,7 +105,7 @@ On the KALLSUP board that is three joints: `GND1` and the button pad are large t
    ```bash
    cp firmware/secrets.yaml.example firmware/secrets.yaml   # Wi-Fi, hotspot password, API key
    pip install esphome
-   esphome run firmware/kallsup-sendspin.yaml
+   make flash   # refuses while secrets.yaml still has an example value such as CHANGE_ME; runs esphome run
    ```
 
    For the very first flash, hold the ESP32's **BOOT** button while plugging in the USB-C cable. After that, updates go over the air. Home Assistant discovers the speaker as an ESPHome device and asks for the `api_encryption_key`; Music Assistant then offers it as a Sendspin player.
@@ -160,11 +160,14 @@ Kallsup-Sendspin-Music-Assistant/
 ├── tools/
 │   ├── gen_diagram.py          # 🤖 draws docs/assets diagrams; --check in CI
 │   ├── gen_mockups.py          # 🧩 build mockups: bench, inside the KALLSUP, soldering; --check in CI
+│   ├── check-secrets.sh        # 🔑 make flash refuses while secrets.yaml holds an example value
 │   ├── annotate_photos.py      # 🏷️ rings and labels on copies of the photos
 │   └── brand/                  # 🎨 vendored brand kit: draws the icon (check-icon.sh in CI) and the social preview
+├── tests/
+│   └── test_check_secrets.py   # 🧪 the secrets check refuses CHANGE_ME
 ├── .github/
 │   ├── workflows/
-│   │   ├── ci.yml              # ✅ ESPHome config validates, diagrams and mockups up to date
+│   │   ├── ci.yml              # ✅ ESPHome config validates, diagrams and mockups up to date, tests pass
 │   │   └── dependabot-auto-merge.yaml  # 🤖 merges Dependabot patch and minor updates
 │   ├── ISSUE_TEMPLATE/         # 🐛 bug report, feature request, hardware report
 │   └── dependabot.yml
@@ -208,6 +211,7 @@ Kallsup-Sendspin-Music-Assistant/
 ## 🧪 Testing
 
 ```bash
+make test                                       # the secrets check refuses example values such as CHANGE_ME
 make firmware                                   # validates the ESPHome config, including the remote package,
                                                 # in a temporary copy with a generated key; your secrets.yaml is not touched
 python3 tools/gen_diagram.py --check            # diagrams match the generator
@@ -215,7 +219,7 @@ python3 tools/gen_mockups.py --check            # build mockups match theirs
 sh tools/brand/check-icon.sh                    # and the icon
 ```
 
-`make check` runs the same checks. CI runs all four on pushes to `main`, on pull requests and weekly. They prove the config is valid and the pictures are current; they cannot prove the wiring, which is why the build guide starts with a bench test.
+`make check` runs the same checks. CI runs all of them on pushes to `main`, on pull requests and weekly. They prove the config is valid and the pictures are current; they cannot prove the wiring, which is why the build guide starts with a bench test.
 
 ---
 

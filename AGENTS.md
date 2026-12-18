@@ -4,7 +4,7 @@ A build guide, firmware and docs for turning an IKEA KALLSUP speaker into a batt
 
 ## Check
 
-`make check` is the gate and what CI runs. It validates the ESPHome config (`esphome config firmware/kallsup-sendspin.yaml`, in a temporary copy with a generated key, never touching `firmware/secrets.yaml`; needs `pip install esphome`) and checks that the generated pictures match their generators: `python3 tools/gen_diagram.py --check`, `python3 tools/gen_mockups.py --check` and `sh tools/brand/check-icon.sh` (needs pillow). CI also runs weekly, because ESPHome releases can change what validates. `make social` redraws the social card and needs Google Chrome.
+`make check` is the gate and what CI runs. It validates the ESPHome config (`esphome config firmware/kallsup-sendspin.yaml`, in a temporary copy with a generated key, never touching `firmware/secrets.yaml`; needs `pip install esphome`) runs `make test` (the secrets check refuses `CHANGE_ME`) and checks that the generated pictures match their generators: `python3 tools/gen_diagram.py --check`, `python3 tools/gen_mockups.py --check` and `sh tools/brand/check-icon.sh` (needs pillow). CI also runs weekly, because ESPHome releases can change what validates. `make social` redraws the social card and needs Google Chrome.
 
 ## Layout
 
@@ -12,7 +12,8 @@ A build guide, firmware and docs for turning an IKEA KALLSUP speaker into a batt
 |---|---|
 | `firmware/kallsup-sendspin.yaml` | the ESPHome config; `secrets.yaml.example` is its template |
 | `docs/` | build guide, wiring, board notes, FAQ; index in `docs/README.md`; dated records in `docs/archive/` |
-| `tools/` | diagram and mockup generators, photo annotator, vendored brand kit |
+| `tools/` | diagram and mockup generators, photo annotator, vendored brand kit, `check-secrets.sh` (what `make flash` runs first) |
+| `tests/` | `unittest` tests for `tools/check-secrets.sh` |
 | `llms.txt` | one-page summary for search engines; keep it true |
 
 Root holds only README, LICENSE, SECURITY, CONTRIBUTING, CHANGELOG, AGENTS (`.md`), `llms.txt` and config files.
