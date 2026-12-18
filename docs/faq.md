@@ -30,7 +30,7 @@ The ESP32-S3-Zero has 2 MB of PSRAM, which is what lets Sendspin fit. Other boar
 
 ## How do I flash it?
 
-Run `esphome run firmware/kallsup-sendspin.yaml` from a clone, with the ESP32's BOOT button held as you plug in the USB-C cable for the first flash. After that, updates go over the air. See [Firmware](firmware.md).
+Run `make flash` (which runs `esphome run firmware/kallsup-sendspin.yaml` after checking that no secret is still an example value) from a clone, with the ESP32's BOOT button held as you plug in the USB-C cable for the first flash. After that, updates go over the air. See [Firmware](firmware.md).
 
 ## Is it safe on my network?
 

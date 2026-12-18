@@ -20,7 +20,7 @@ rather than a public issue. You should hear back within a week.
 
 ## Deployment checklist
 
-- Generate a fresh `api_encryption_key` with `openssl rand -base64 32`, and choose a strong `fallback_password`: it guards reflashing while the hotspot is up. Never keep the example values.
+- Generate a fresh `api_encryption_key` with `openssl rand -base64 32`, and choose a strong `fallback_password`: it guards reflashing while the hotspot is up. Never keep the example values: `make flash` refuses while any is left.
 - Keep `firmware/secrets.yaml` out of commits. `.gitignore` already excludes it.
 - Put the speaker on a network you trust.
 

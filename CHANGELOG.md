@@ -67,6 +67,11 @@ All notable changes to this project are recorded here. The format follows
   documentation the build relies on.
 
 ### Security
+- **No flashing with the example secrets.** `make flash` runs `tools/check-secrets.sh`
+  first and refuses while `firmware/secrets.yaml` is missing or any of the four
+  secrets is empty or still the example value (`CHANGE_ME`, `CHANGE_ME_KEY`), above
+  all `fallback_password`, which guards reflashing through the hotspot's captive
+  portal. The setup docs now use `make flash`; `make test` and CI cover the check.
 - **Pinned startup chime.** The package fetches its chime from another
   repository's `main` branch; `firmware/kallsup-sendspin.yaml` now pins it to
   `e8f5c27`, so the `ref` pin really freezes what the package brings in.
