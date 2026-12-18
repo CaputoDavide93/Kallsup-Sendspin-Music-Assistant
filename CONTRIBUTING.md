@@ -24,10 +24,8 @@ Open an issue for anything beyond a fix, so we can agree on the shape first.
 ## Working on the firmware
 
 ```bash
-cp firmware/secrets.yaml.example firmware/secrets.yaml
-sed -i.bak "s|CHANGE_ME_KEY|$(openssl rand -base64 32)|" firmware/secrets.yaml && rm firmware/secrets.yaml.bak
 pip install esphome
-esphome config firmware/kallsup-sendspin.yaml
+make firmware   # validates in a temporary copy with a generated key; your firmware/secrets.yaml is never touched
 ```
 
 Keep SendspinZero as a pinned remote package; do not copy its YAML in. Bumping `ref` is its own commit, validated, and noted in `CHANGELOG.md`.
