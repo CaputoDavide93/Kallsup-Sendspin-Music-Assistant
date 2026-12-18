@@ -6,6 +6,8 @@ All notable changes to this project are recorded here. The format follows
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-18
+
 ### Added
 - **Search and onboarding.** Why-it-exists section with a comparison table, a
   3-step quick start with prerequisites, a supported and tested table,
