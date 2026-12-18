@@ -4,7 +4,7 @@ A build guide, firmware and docs for turning an IKEA KALLSUP speaker into a batt
 
 ## Check
 
-`make check` is the gate and what CI runs. It validates the ESPHome config (`esphome config firmware/kallsup-sendspin.yaml`, with a throwaway `secrets.yaml` and a generated key; needs `pip install esphome`) and checks that the generated pictures match their generators: `python3 tools/gen_diagram.py --check`, `python3 tools/gen_mockups.py --check` and `sh tools/brand/check-icon.sh` (needs pillow). CI also runs weekly, because ESPHome releases can change what validates. `make social` redraws the social card and needs Google Chrome.
+`make check` is the gate and what CI runs. It validates the ESPHome config (`esphome config firmware/kallsup-sendspin.yaml`, in a temporary copy with a generated key, never touching `firmware/secrets.yaml`; needs `pip install esphome`) and checks that the generated pictures match their generators: `python3 tools/gen_diagram.py --check`, `python3 tools/gen_mockups.py --check` and `sh tools/brand/check-icon.sh` (needs pillow). CI also runs weekly, because ESPHome releases can change what validates. `make social` redraws the social card and needs Google Chrome.
 
 ## Layout
 

@@ -163,7 +163,9 @@ Kallsup-Sendspin-Music-Assistant/
 │   ├── annotate_photos.py      # 🏷️ rings and labels on copies of the photos
 │   └── brand/                  # 🎨 vendored brand kit: draws the icon (check-icon.sh in CI) and the social preview
 ├── .github/
-│   ├── workflows/ci.yml        # ✅ ESPHome config validates, diagrams and mockups up to date
+│   ├── workflows/
+│   │   ├── ci.yml              # ✅ ESPHome config validates, diagrams and mockups up to date
+│   │   └── dependabot-auto-merge.yaml  # 🤖 merges Dependabot patch and minor updates
 │   ├── ISSUE_TEMPLATE/         # 🐛 bug report, feature request, hardware report
 │   └── dependabot.yml
 ├── .gitignore                  # 🙈 secrets.yaml, .esphome/, editor files
@@ -206,9 +208,8 @@ Kallsup-Sendspin-Music-Assistant/
 ## 🧪 Testing
 
 ```bash
-cp firmware/secrets.yaml.example firmware/secrets.yaml
-sed -i.bak "s|CHANGE_ME_KEY|$(openssl rand -base64 32)|" firmware/secrets.yaml && rm firmware/secrets.yaml.bak
-esphome config firmware/kallsup-sendspin.yaml   # validates, including the remote package
+make firmware                                   # validates the ESPHome config, including the remote package,
+                                                # in a temporary copy with a generated key; your secrets.yaml is not touched
 python3 tools/gen_diagram.py --check            # diagrams match the generator
 python3 tools/gen_mockups.py --check            # build mockups match theirs
 sh tools/brand/check-icon.sh                    # and the icon
